@@ -281,6 +281,9 @@ body.p-flip .tab-content,body.p-flip .tab-buttons{transition:transform 1s ease!i
 #proxyFrame{width:min(1100px,96%);height:78vh;margin:10px auto 0;border:1px solid rgba(255,0,255,.4);border-radius:14px;background:#fff;box-shadow:0 0 26px rgba(255,0,255,.3);display:none}
 #proxyFrame.show{display:block;animation:fadeUp .5s ease}
 #proxyStatus{font-size:13px;opacity:.8;min-height:18px;margin-top:4px}
+#proxyFull{position:fixed;right:14px;bottom:14px;z-index:900;display:none;padding:12px 18px;font-size:18px;border:none;border-radius:12px;background:linear-gradient(135deg,#7d00ff,#ff00ff);color:#fff;cursor:pointer;box-shadow:0 0 18px rgba(255,0,255,.6)}
+#proxyFull:hover{transform:translateY(-2px)}
+#proxyFull.show{display:block}
 </style>
 </head>
 <body class="default-bg">
@@ -598,6 +601,7 @@ body.p-flip .tab-content,body.p-flip .tab-buttons{transition:transform 1s ease!i
 <button type="submit">Laden</button>
 </form>
 <div id="proxyStatus"></div>
+<button id="proxyFull">⛶</button>
 <iframe id="proxyFrame" referrerpolicy="no-referrer" sandbox="allow-same-origin allow-scripts allow-forms allow-popups"></iframe>
 </div>
 </div>
@@ -4207,6 +4211,12 @@ proxyFrame.onload=()=>{proxyStatus.textContent='';proxyFrame.classList.add('show
 proxyFrame.onerror=()=>{proxyStatus.textContent='Seite konnte nicht geladen werden';proxyFrame.classList.remove('show')};
 }
 proxyForm.addEventListener('submit',e=>{e.preventDefault();proxyLoad()});
+const proxyFull=$('#proxyFull');
+proxyFull.addEventListener('click',()=>{
+if(document.fullscreenElement){document.exitFullscreen();return}
+if(proxyFrame.requestFullscreen)proxyFrame.requestFullscreen();
+});
+proxyFrame.addEventListener('load',()=>{proxyFull.classList.toggle('show',proxyFrame.classList.contains('show'))});
 proxyFrame.addEventListener('load',()=>{if(proxyFrame.src&&!proxyFrame.classList.contains('show'))proxyFrame.classList.add('show')});
 idb.all().then(l=>{
 customBgs=l.map(o=>Object.assign(o,{url:URL.createObjectURL(o.blob)}));
