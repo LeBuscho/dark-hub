@@ -275,7 +275,7 @@ body.p-flip .tab-content,body.p-flip .tab-buttons{transition:transform 1s ease!i
 #scare .face{animation:scareZoom .5s ease-out,scareShake .08s linear .5s 14!important}
 }
 @media (max-width:768px){.mobile-controls{display:block}h1{font-size:34px}.btn{padding:11px;font-size:14px}.app-btn{width:150px;padding:9px 10px;font-size:12px}.grid2{grid-template-columns:1fr}.tab-buttons{margin:0 0 12px}.tab-btn{padding:9px 12px;font-size:12px}.clock{padding:7px 10px}#time{font-size:15px}body{padding-top:62px}}
-.proxybox{display:flex;gap:10px;max-width:660px;width:100%;margin:0 auto 14px;padding:0 15px}
+.proxybox{position:relative;display:flex;gap:10px;max-width:660px;width:100%;margin:0 auto 14px;padding:0 15px}
 .proxybox input{flex:1;padding:13px 46px 13px 16px;font-size:15px;border:2px solid transparent;border-radius:14px;background:#fff;color:#000;outline:none;transition:.3s}
 .proxybox input:focus{border-color:#ff00ff;box-shadow:0 0 18px rgba(255,0,255,.55);transform:scale(1.02)}
 #proxyStatus{font-size:13px;opacity:.85;min-height:18px;margin:0 0 8px}
@@ -301,11 +301,14 @@ body.p-flip .tab-content,body.p-flip .tab-buttons{transition:transform 1s ease!i
 .pnav:hover{background:rgba(255,0,255,.25);transform:translateY(-2px)}
 #proxyFull{width:46px;height:40px;flex:none;font-size:17px;border:none;border-radius:11px;background:linear-gradient(135deg,#7d00ff,#ff00ff);color:#fff;cursor:pointer;box-shadow:0 0 18px rgba(255,0,255,.6);transition:.25s}
 #proxyFull:hover{transform:translateY(-2px) scale(1.06)}
-#pSugg{position:absolute;top:100%;left:0;right:0;margin-top:6px;background:rgba(15,0,34,.96);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,0,255,.5);border-radius:12px;overflow:hidden;display:none;z-index:60;box-shadow:0 8px 28px rgba(255,0,255,.35)}
+#pSugg{position:absolute;top:100%;left:15px;right:15px;margin-top:6px;background:rgba(15,0,34,.96);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,0,255,.5);border-radius:12px;overflow:hidden;display:none;z-index:60;box-shadow:0 8px 28px rgba(255,0,255,.35)}
 #pSugg.show{display:block;animation:fadeUp .2s ease}
 #pSugg div{padding:10px 13px;font-size:13px;cursor:pointer;display:flex;justify-content:space-between;gap:8px;align-items:center;transition:.15s}
 #pSugg div:hover,#pSugg div.sel{background:rgba(255,0,255,.28)}
 #pSugg small{opacity:.45;font-size:11px;max-width:46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pbadge{display:none;flex:none;font-size:11px;padding:4px 9px;border-radius:20px;background:rgba(0,255,180,.18);border:1px solid rgba(0,255,180,.5);color:#8affd8;white-space:nowrap}
+.pbadge.show{display:block;animation:pop .3s ease}
+.pguardnote{font-size:11px;opacity:.6;margin:0 0 6px;text-align:left}
 @media (max-width:768px){#proxyFrame{height:62vh}.pchip b{max-width:120px}}
 </style>
 </head>
@@ -345,6 +348,9 @@ body.p-flip .tab-content,body.p-flip .tab-buttons{transition:transform 1s ease!i
 <div class="row" data-key="seconds"><span>⏱️ Sekunden anzeigen</span><i class="sw"></i></div>
 <div class="row" data-key="sameTab"><span>🔗 Suche im gleichen Tab</span><i class="sw"></i></div>
 <div class="row" data-key="suggest"><span>💡 Such-Vorschläge</span><i class="sw"></i></div>
+<div class="row" data-key="adblock"><span>🛡️ Werbung blocken</span><i class="sw"></i></div>
+<div class="row" data-key="tracker" id="trRow"><span>📊 Tracker blocken</span><i class="sw"></i></div>
+<div class="pguardnote">Schutz gilt nur für UnBlocked-Web. Seite lädt nach dem Umschalten neu.</div>
 <div class="row" data-key="chessAnim"><span>♟️ Züge animieren</span><i class="sw"></i></div>
 <button class="rbtn ghost" id="clearHist">Suchverlauf löschen</button>
 <button class="rbtn ghost" id="resetSettings">Zurücksetzen</button>
@@ -633,6 +639,7 @@ body.p-flip .tab-content,body.p-flip .tab-buttons{transition:transform 1s ease!i
 <div class="pbar">
 <button class="pnav" id="proxyHome" type="button" title="Startseite">🏠</button>
 <button class="pnav" id="proxyReload" type="button" title="Neu laden">⟳</button>
+<span class="pbadge" id="proxyBadge"></span>
 <span class="pnote" id="proxyNote"></span>
 <button class="pnav" id="proxyOpen" type="button" title="In neuem Tab öffnen">↗</button>
 <button id="proxyFull" type="button" title="Vollbild">⛶</button>
@@ -698,7 +705,7 @@ if(e){e.dead=true;rafMap.delete(id)}
 };
 const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const osReduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-const defaults={bg:0,typing:true,typingVol:60,music:false,musicVol:30,anim:!osReduce,bgAnim:!osReduce,clock24:true,seconds:true,engine:'google',sameTab:false,suggest:true,choc:true,speed:1,chessAnim:true};
+const defaults={bg:0,typing:true,typingVol:60,music:false,musicVol:30,anim:!osReduce,bgAnim:!osReduce,clock24:true,seconds:true,engine:'google',sameTab:false,suggest:true,choc:true,speed:1,chessAnim:true,adblock:true,tracker:true};
 const S=Object.assign({},defaults,store.get('darkHubSettings',{}));
 const svd=store.get('darkHubSettings',{});
 if(svd.bgAnim===undefined&&svd.anim===false)S.bgAnim=false;
@@ -1064,6 +1071,7 @@ function renderSettings(){
 $('#osHint').style.display=osReduce?'':'none';
 $$('.row[data-key]').forEach(r=>r.classList.toggle('on',!!S[r.dataset.key]));
 $$('input[type=range][data-key]').forEach(r=>{r.value=S[r.dataset.key]});
+$('#trRow').style.opacity=S.adblock?'1':'.4';
 document.body.classList.toggle('no-anim',!S.anim);
 document.body.classList.toggle('no-bganim',!S.bgAnim);
 if(lastAnim!==S.bgAnim){lastAnim=S.bgAnim;applyBackground()}
@@ -1075,6 +1083,10 @@ S[k]=!S[k];
 saveSettings();
 renderSettings();
 if(k==='music')S.music?startMusic():stopMusic();
+if(k==='adblock'||k==='tracker'){
+toast(k==='adblock'?(S.adblock?'🛡️ Adblocker an':'Adblocker aus'):(S.tracker?'📊 Tracker-Schutz an':'Tracker-Schutz aus'));
+if(pCur)pRetry();
+}
 }));
 $$('input[type=range][data-key]').forEach(r=>r.addEventListener('input',()=>{
 S[r.dataset.key]=+r.value;
@@ -4229,8 +4241,9 @@ if(a&&GKU[a.id])GKU[a.id](e);
 });
 const ARR=['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'];
 const gact=id=>$('#'+id).classList.contains('active');
-const proxyForm=$('#proxyForm'),proxyUrl=$('#proxyUrl'),proxyFrame=$('#proxyFrame'),proxyStatus=$('#proxyStatus'),pWrap=$('#pWrap'),pStart=$('#pStart'),pSugg=$('#pSugg'),pNote=$('#proxyNote');
-const PBACK=[u=>'/api/proxy?url='+encodeURIComponent(u),u=>'https://api.allorigins.win/raw?url='+encodeURIComponent(u),u=>'https://corsproxy.io/?url='+encodeURIComponent(u)];
+const proxyForm=$('#proxyForm'),proxyUrl=$('#proxyUrl'),proxyFrame=$('#proxyFrame'),proxyStatus=$('#proxyStatus'),pWrap=$('#pWrap'),pStart=$('#pStart'),pSugg=$('#pSugg'),pNote=$('#proxyNote'),pBadge=$('#proxyBadge');
+const pQS=u=>'url='+encodeURIComponent(u)+(S.adblock?'&ab=1&tr=':'&ab=0&tr=0')+(S.adblock&&S.tracker?'1':'0');
+const PBACK=[u=>'/api/proxy?'+pQS(u),u=>'https://api.allorigins.win/raw?'+pQS(u),u=>'https://corsproxy.io/?'+pQS(u)];
 const PCAT=[['Wikipedia','https://de.wikipedia.org'],['Google','https://www.google.com'],['Bing','https://www.bing.com'],['DuckDuckGo','https://duckduckgo.com'],['YouTube','https://www.youtube.com'],['GitHub','https://github.com'],['Reddit','https://www.reddit.com'],['Twitch','https://www.twitch.tv'],['Roblox','https://www.roblox.com'],['Discord','https://discord.com/app'],['Instagram','https://www.instagram.com'],['TikTok','https://www.tiktok.com'],['X','https://x.com'],['Amazon','https://www.amazon.de'],['Netflix','https://www.netflix.com'],['Spotify','https://open.spotify.com'],['Stack Overflow','https://stackoverflow.com'],['DeepL','https://www.deepl.com/translator'],['Tagesschau','https://www.tagesschau.de'],['Wetter','https://www.wetter.de'],['GeoGebra','https://www.geogebra.org'],['ChatGPT','https://chat.openai.com'],['Maps','https://www.google.com/maps'],['eBay','https://www.ebay.de']];
 let pIdx=0,pCur='',pLoadTk=null,pSuggItems=[],pSuggIdx=-1,pBusy=false;
 function pNorm(v){
@@ -4242,7 +4255,6 @@ if(!s.includes(' ')&&/^[\w-]+(\.[\w-]{2,})+([\/?#].*)?$/.test(s))return 'https:/
 return '';
 }
 function pValid(s){try{const x=new URL(s);return x.protocol==='http:'||x.protocol==='https:'}catch(e){return false}}
-function pFromFrame(){try{const q=new URL(proxyFrame.contentWindow.location.href);return q.searchParams.get('url')||''}catch(e){return ''}}
 function pSetNote(u){pNote.textContent=u.replace(/^https?:\/\//,'');pNote.title=u}
 const pGetH=()=>store.get('proxyHist',[]);
 function pLabel(u){try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return u}}
@@ -4297,12 +4309,16 @@ c.onclick=()=>pLoad(u);
 box.appendChild(c);
 });
 }
+function pBadgeSet(n){
+pBadge.textContent=n?'🛡️ '+n:'';
+pBadge.classList.toggle('show',!!n);
+}
 function pHideSugg(){pSugg.className='';pSugg.innerHTML='';pSuggItems=[];pSuggIdx=-1}
 function pShowSugg(list){
 pHideSugg();
 if(!list.length)return;
 pSuggItems=list;
-list.forEach((it,i)=>{
+list.forEach(it=>{
 const d=document.createElement('div');
 const l=document.createElement('span');
 l.textContent=it.ic+' '+it.n;
@@ -4332,8 +4348,7 @@ pHideSugg();
 if(it.t==='search')pSearch(it.n);else pLoad(it.u);
 }
 function pSearch(q){
-const u='https://html.duckduckgo.com/html/?q='+encodeURIComponent(q);
-pLoad(u);
+pLoad('https://html.duckduckgo.com/html/?q='+encodeURIComponent(q));
 pAddH('https://duckduckgo.com/?q='+encodeURIComponent(q),'🔍 '+q);
 }
 function pTry(){
@@ -4341,6 +4356,11 @@ clearTimeout(pLoadTk);
 proxyStatus.textContent=pIdx===0?'Seite wird geladen...':'Ausweich-Proxy '+pIdx+' wird versucht...';
 proxyFrame.src=PBACK[pIdx](pCur);
 pLoadTk=setTimeout(()=>pNext(),15000);
+}
+function pRetry(){
+if(!pCur)return;
+pIdx=0;
+pTry();
 }
 function pNext(){
 clearTimeout(pLoadTk);
@@ -4358,6 +4378,7 @@ pStart.style.display='none';
 pWrap.classList.add('show');
 pSetNote(u);
 pStatus('');
+pBadgeSet(0);
 pAddH(u);
 pTry();
 window.scrollTo({top:0,behavior:'smooth'});
@@ -4370,6 +4391,7 @@ clearTimeout(pLoadTk);
 pHideSugg();
 proxyUrl.value='';
 pStatus('');
+pBadgeSet(0);
 proxyFrame.removeAttribute('src');
 pWrap.classList.remove('show');
 pStart.style.display='';
@@ -4390,6 +4412,7 @@ pStatus('');
 });
 addEventListener('message',e=>{
 if(e.origin!==location.origin||!e.data||e.data.t!=='dhb')return;
+if(typeof e.data.ab==='number')pBadgeSet(e.data.ab);
 let real='';
 try{real=new URL(e.data.u).searchParams.get('url')||''}catch(err){real=''}
 if(real&&real!==pCur){pCur=real;pSetNote(real);pAddH(real,e.data.d)}
@@ -4419,7 +4442,7 @@ if(e.key==='Escape')pHideSugg();
 proxyUrl.addEventListener('blur',()=>setTimeout(pHideSugg,160));
 $('#pClear').addEventListener('click',()=>{store.set('proxyHist',[]);pRenderH();toast('Verlauf gelöscht')});
 $('#proxyHome').addEventListener('click',pHome);
-$('#proxyReload').addEventListener('click',()=>{if(pCur){proxyStatus.textContent='Neu laden...';pIdx=0;pTry()}});
+$('#proxyReload').addEventListener('click',()=>{if(pCur){pStatus('Neu laden...');pRetry()}});
 $('#proxyOpen').addEventListener('click',()=>{if(pCur)window.open(PBACK[0](pCur),'_blank')});
 $('#proxyFull').addEventListener('click',()=>{
 if(document.fullscreenElement){document.exitFullscreen();return}
