@@ -275,15 +275,38 @@ body.p-flip .tab-content,body.p-flip .tab-buttons{transition:transform 1s ease!i
 #scare .face{animation:scareZoom .5s ease-out,scareShake .08s linear .5s 14!important}
 }
 @media (max-width:768px){.mobile-controls{display:block}h1{font-size:34px}.btn{padding:11px;font-size:14px}.app-btn{width:150px;padding:9px 10px;font-size:12px}.grid2{grid-template-columns:1fr}.tab-buttons{margin:0 0 12px}.tab-btn{padding:9px 12px;font-size:12px}.clock{padding:7px 10px}#time{font-size:15px}body{padding-top:62px}}
-.proxybox{display:flex;gap:10px;max-width:560px;width:100%;margin:0 auto 14px;padding:0 15px}
-.proxybox input{flex:1;padding:13px;font-size:15px;border:2px solid transparent;border-radius:14px;background:#fff;color:#000;outline:none;transition:.3s}
+.proxybox{display:flex;gap:10px;max-width:660px;width:100%;margin:0 auto 14px;padding:0 15px}
+.proxybox input{flex:1;padding:13px 46px 13px 16px;font-size:15px;border:2px solid transparent;border-radius:14px;background:#fff;color:#000;outline:none;transition:.3s}
 .proxybox input:focus{border-color:#ff00ff;box-shadow:0 0 18px rgba(255,0,255,.55);transform:scale(1.02)}
-#proxyFrame{width:min(1100px,96%);height:78vh;margin:10px auto 0;border:1px solid rgba(255,0,255,.4);border-radius:14px;background:#fff;box-shadow:0 0 26px rgba(255,0,255,.3);display:none}
-#proxyFrame.show{display:block;animation:fadeUp .5s ease}
-#proxyStatus{font-size:13px;opacity:.8;min-height:18px;margin-top:4px}
-#proxyFull{position:fixed;right:14px;bottom:14px;z-index:900;display:none;padding:12px 18px;font-size:18px;border:none;border-radius:12px;background:linear-gradient(135deg,#7d00ff,#ff00ff);color:#fff;cursor:pointer;box-shadow:0 0 18px rgba(255,0,255,.6)}
-#proxyFull:hover{transform:translateY(-2px)}
-#proxyFull.show{display:block}
+#proxyStatus{font-size:13px;opacity:.85;min-height:18px;margin:0 0 8px}
+.pstart{width:100%;max-width:660px;margin:0 auto;display:block;text-align:left}
+.plist{margin:0 0 16px}
+.plist h4{font-size:11px;letter-spacing:1.4px;opacity:.75;display:flex;justify-content:space-between;align-items:center;margin:0 0 9px;font-weight:600}
+.pclear{background:none;border:1px solid rgba(255,0,255,.4);color:#fff;font-size:10px;padding:3px 9px;border-radius:20px;cursor:pointer;transition:.25s}
+.pclear:hover{background:rgba(255,0,255,.25)}
+.pchips{display:flex;flex-wrap:wrap;gap:7px}
+.pchip{position:relative;display:flex;align-items:center;gap:7px;max-width:100%;padding:8px 12px;font-size:12px;border-radius:20px;border:1px solid rgba(255,0,255,.35);background:rgba(255,255,255,.07);color:#fff;cursor:pointer;transition:.25s;backdrop-filter:blur(6px)}
+.pchip:hover{background:rgba(255,0,255,.22);transform:translateY(-2px);box-shadow:0 6px 16px rgba(255,0,255,.3)}
+.pchip b{font-weight:600;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pchip .px{opacity:.45;font-size:11px}
+.pchip .px:hover{opacity:1;color:#ff00ff}
+.pempty{font-size:12px;opacity:.5}
+.pwrap{width:min(1200px,97%);margin:6px auto 0;display:none}
+.pwrap.show{display:block;animation:fadeUp .4s ease}
+#proxyFrame{width:100%;height:72vh;border:1px solid rgba(255,0,255,.45);border-radius:14px;background:#fff;box-shadow:0 0 26px rgba(255,0,255,.3);display:block}
+#proxyFrame:fullscreen{height:100vh;border:none;border-radius:0}
+.pbar{display:flex;align-items:center;gap:8px;margin-top:8px;padding:0 2px}
+.pnote{flex:1;text-align:left;font-size:11px;opacity:.55;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pnav{width:40px;height:40px;flex:none;border-radius:11px;border:1px solid rgba(255,0,255,.4);background:rgba(255,255,255,.08);color:#fff;font-size:16px;cursor:pointer;transition:.25s}
+.pnav:hover{background:rgba(255,0,255,.25);transform:translateY(-2px)}
+#proxyFull{width:46px;height:40px;flex:none;font-size:17px;border:none;border-radius:11px;background:linear-gradient(135deg,#7d00ff,#ff00ff);color:#fff;cursor:pointer;box-shadow:0 0 18px rgba(255,0,255,.6);transition:.25s}
+#proxyFull:hover{transform:translateY(-2px) scale(1.06)}
+#pSugg{position:absolute;top:100%;left:0;right:0;margin-top:6px;background:rgba(15,0,34,.96);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,0,255,.5);border-radius:12px;overflow:hidden;display:none;z-index:60;box-shadow:0 8px 28px rgba(255,0,255,.35)}
+#pSugg.show{display:block;animation:fadeUp .2s ease}
+#pSugg div{padding:10px 13px;font-size:13px;cursor:pointer;display:flex;justify-content:space-between;gap:8px;align-items:center;transition:.15s}
+#pSugg div:hover,#pSugg div.sel{background:rgba(255,0,255,.28)}
+#pSugg small{opacity:.45;font-size:11px;max-width:46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:768px){#proxyFrame{height:62vh}.pchip b{max-width:120px}}
 </style>
 </head>
 <body class="default-bg">
@@ -597,12 +620,24 @@ body.p-flip .tab-content,body.p-flip .tab-buttons{transition:transform 1s ease!i
 <h1>UnBlocked-Web</h1>
 <div class="subtitle">Cyber Proxy</div>
 <form class="proxybox" id="proxyForm" autocomplete="off">
-<input id="proxyUrl" type="text" placeholder="🌐 Adresse eingeben...">
+<div class="sbox"><input id="proxyUrl" type="text" placeholder="🌐 Website suchen oder Adresse eingeben..."><div id="pSugg"></div></div>
 <button type="submit">Laden</button>
 </form>
 <div id="proxyStatus"></div>
-<button id="proxyFull">⛶</button>
-<iframe id="proxyFrame" referrerpolicy="no-referrer" sandbox="allow-same-origin allow-scripts allow-forms allow-popups"></iframe>
+<div class="pstart" id="pStart">
+<div class="plist"><h4><span>🕘 Verlauf</span><button class="pclear" id="pClear" type="button">löschen</button></h4><div class="pchips" id="pHist"></div></div>
+<div class="plist"><h4><span>⚡ Beliebte Seiten</span></h4><div class="pchips" id="pCats"></div></div>
+</div>
+<div class="pwrap" id="pWrap">
+<iframe id="proxyFrame" referrerpolicy="no-referrer" sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-modals"></iframe>
+<div class="pbar">
+<button class="pnav" id="proxyHome" type="button" title="Startseite">🏠</button>
+<button class="pnav" id="proxyReload" type="button" title="Neu laden">⟳</button>
+<span class="pnote" id="proxyNote"></span>
+<button class="pnav" id="proxyOpen" type="button" title="In neuem Tab öffnen">↗</button>
+<button id="proxyFull" type="button" title="Vollbild">⛶</button>
+</div>
+</div>
 </div>
 </div>
 <div id="crash"><div><div class="big">:(</div><p id="crashTxt"></p></div></div>
@@ -4194,30 +4229,208 @@ if(a&&GKU[a.id])GKU[a.id](e);
 });
 const ARR=['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'];
 const gact=id=>$('#'+id).classList.contains('active');
-const proxyForm=$('#proxyForm'),proxyUrl=$('#proxyUrl'),proxyFrame=$('#proxyFrame'),proxyStatus=$('#proxyStatus');
-function proxyNormalize(v){
-let u=v.trim().toLowerCase();
-if(!u)return '';
-if(!/^https?:\/\//.test(u))u='https://www.'+u.replace(/^www\./,'');
-return u;
+const proxyForm=$('#proxyForm'),proxyUrl=$('#proxyUrl'),proxyFrame=$('#proxyFrame'),proxyStatus=$('#proxyStatus'),pWrap=$('#pWrap'),pStart=$('#pStart'),pSugg=$('#pSugg'),pNote=$('#proxyNote');
+const PBACK=[u=>'/api/proxy?url='+encodeURIComponent(u),u=>'https://api.allorigins.win/raw?url='+encodeURIComponent(u),u=>'https://corsproxy.io/?url='+encodeURIComponent(u)];
+const PCAT=[['Wikipedia','https://de.wikipedia.org'],['Google','https://www.google.com'],['Bing','https://www.bing.com'],['DuckDuckGo','https://duckduckgo.com'],['YouTube','https://www.youtube.com'],['GitHub','https://github.com'],['Reddit','https://www.reddit.com'],['Twitch','https://www.twitch.tv'],['Roblox','https://www.roblox.com'],['Discord','https://discord.com/app'],['Instagram','https://www.instagram.com'],['TikTok','https://www.tiktok.com'],['X','https://x.com'],['Amazon','https://www.amazon.de'],['Netflix','https://www.netflix.com'],['Spotify','https://open.spotify.com'],['Stack Overflow','https://stackoverflow.com'],['DeepL','https://www.deepl.com/translator'],['Tagesschau','https://www.tagesschau.de'],['Wetter','https://www.wetter.de'],['GeoGebra','https://www.geogebra.org'],['ChatGPT','https://chat.openai.com'],['Maps','https://www.google.com/maps'],['eBay','https://www.ebay.de']];
+let pIdx=0,pCur='',pLoadTk=null,pSuggItems=[],pSuggIdx=-1,pBusy=false;
+function pNorm(v){
+let s=String(v||'').trim();
+if(!s)return '';
+s=s.replace(/^\/+/,'');
+if(/^https?:\/\//i.test(s))return pValid(s)?s:'';
+if(!s.includes(' ')&&/^[\w-]+(\.[\w-]{2,})+([\/?#].*)?$/.test(s))return 'https://'+s;
+return '';
 }
-function proxyLoad(){
-const u=proxyNormalize(proxyUrl.value);
-if(!u){proxyStatus.textContent='Adresse fehlt';return}
-proxyStatus.textContent='Lade...';
-proxyFrame.classList.remove('show');
-proxyFrame.src='/api/proxy?url='+encodeURIComponent(u);
-proxyFrame.onload=()=>{proxyStatus.textContent='';proxyFrame.classList.add('show')};
-proxyFrame.onerror=()=>{proxyStatus.textContent='Seite konnte nicht geladen werden';proxyFrame.classList.remove('show')};
+function pValid(s){try{const x=new URL(s);return x.protocol==='http:'||x.protocol==='https:'}catch(e){return false}}
+function pFromFrame(){try{const q=new URL(proxyFrame.contentWindow.location.href);return q.searchParams.get('url')||''}catch(e){return ''}}
+function pSetNote(u){pNote.textContent=u.replace(/^https?:\/\//,'');pNote.title=u}
+const pGetH=()=>store.get('proxyHist',[]);
+function pLabel(u){try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return u}}
+function pAddH(u,n){
+const l=pGetH().filter(x=>x.u!==u);
+l.unshift({u,n:n||pLabel(u),ts:Date.now()});
+store.set('proxyHist',l.slice(0,50));
+pRenderH();
 }
-proxyForm.addEventListener('submit',e=>{e.preventDefault();proxyLoad()});
-const proxyFull=$('#proxyFull');
-proxyFull.addEventListener('click',()=>{
+function pSetTitle(u,n){
+if(!u||!n)return;
+const l=pGetH();
+const i=l.findIndex(x=>x.u===u);
+if(i<0)return;
+l[i].n=String(n).slice(0,70);
+store.set('proxyHist',l);
+pRenderH();
+}
+function pDelH(u){store.set('proxyHist',pGetH().filter(x=>x.u!==u));pRenderH()}
+function pRenderH(){
+const box=$('#pHist');
+box.innerHTML='';
+const l=pGetH();
+if(!l.length){box.innerHTML='<span class="pempty">Noch nichts besucht</span>';return}
+l.slice(0,12).forEach(x=>{
+const c=document.createElement('div');
+c.className='pchip';
+c.title=x.u;
+const b=document.createElement('b');
+b.textContent=x.n;
+c.appendChild(b);
+const d=document.createElement('span');
+d.className='px';
+d.textContent='✕';
+d.onclick=e=>{e.stopPropagation();pDelH(x.u)};
+c.appendChild(d);
+c.onclick=()=>pLoad(x.u);
+box.appendChild(c);
+});
+}
+function pRenderC(){
+const box=$('#pCats');
+box.innerHTML='';
+PCAT.forEach(([n,u])=>{
+const c=document.createElement('div');
+c.className='pchip';
+c.title=u;
+const b=document.createElement('b');
+b.textContent=n;
+c.appendChild(b);
+c.onclick=()=>pLoad(u);
+box.appendChild(c);
+});
+}
+function pHideSugg(){pSugg.className='';pSugg.innerHTML='';pSuggItems=[];pSuggIdx=-1}
+function pShowSugg(list){
+pHideSugg();
+if(!list.length)return;
+pSuggItems=list;
+list.forEach((it,i)=>{
+const d=document.createElement('div');
+const l=document.createElement('span');
+l.textContent=it.ic+' '+it.n;
+d.appendChild(l);
+const s=document.createElement('small');
+s.textContent=it.sub;
+d.appendChild(s);
+d.onmousedown=e=>{e.preventDefault();pGo(it)};
+pSugg.appendChild(d);
+});
+pSugg.className='show';
+}
+function pSuggFor(){
+const q=proxyUrl.value.trim();
+if(!q)return [];
+const ql=q.toLowerCase();
+const out=[];
+pGetH().filter(x=>x.n.toLowerCase().includes(ql)||x.u.toLowerCase().includes(ql)).slice(0,5).forEach(x=>out.push({t:'url',u:x.u,n:x.n,sub:x.u,ic:'🕘'}));
+PCAT.filter(([n,u])=>n.toLowerCase().includes(ql)||u.toLowerCase().includes(ql)).slice(0,5).forEach(([n,u])=>out.push({t:'url',u,n,sub:u,ic:'⚡'}));
+out.push({t:'search',n:q,sub:'Web-Suche über Proxy',ic:'🔍'});
+return out.slice(0,9);
+}
+function pGo(it){
+if(!it)return;
+proxyUrl.value='';
+pHideSugg();
+if(it.t==='search')pSearch(it.n);else pLoad(it.u);
+}
+function pSearch(q){
+const u='https://html.duckduckgo.com/html/?q='+encodeURIComponent(q);
+pLoad(u);
+pAddH('https://duckduckgo.com/?q='+encodeURIComponent(q),'🔍 '+q);
+}
+function pTry(){
+clearTimeout(pLoadTk);
+proxyStatus.textContent=pIdx===0?'Seite wird geladen...':'Ausweich-Proxy '+pIdx+' wird versucht...';
+proxyFrame.src=PBACK[pIdx](pCur);
+pLoadTk=setTimeout(()=>pNext(),15000);
+}
+function pNext(){
+clearTimeout(pLoadTk);
+if(pIdx>=PBACK.length-1){proxyStatus.textContent='Seite konnte nicht geladen werden – alle Proxys gescheitert';return}
+pIdx++;
+pTry();
+}
+function pLoad(v){
+const u=pNorm(v);
+if(!u){proxyStatus.textContent='Ungültige Adresse';return}
+pCur=u;
+pIdx=0;
+pBusy=true;
+pStart.style.display='none';
+pWrap.classList.add('show');
+pSetNote(u);
+pStatus('');
+pAddH(u);
+pTry();
+window.scrollTo({top:0,behavior:'smooth'});
+}
+function pStatus(t){proxyStatus.textContent=t}
+function pHome(){
+pCur='';
+pBusy=false;
+clearTimeout(pLoadTk);
+pHideSugg();
+proxyUrl.value='';
+pStatus('');
+proxyFrame.removeAttribute('src');
+pWrap.classList.remove('show');
+pStart.style.display='';
+pRenderH();
+}
+proxyFrame.addEventListener('load',()=>{
+if(!pCur)return;
+clearTimeout(pLoadTk);
+let doc=null;
+try{doc=proxyFrame.contentDocument}catch(e){doc=null}
+if(doc&&doc.body){
+const txt=(doc.body.textContent||'').trim().slice(0,60);
+if(/^(Seite konnte nicht geladen werden|Ungültige URL|Fehlende URL)/.test(txt)){pNext();return}
+if(doc.title)pSetTitle(pCur,doc.title);
+}
+pBusy=false;
+pStatus('');
+});
+addEventListener('message',e=>{
+if(e.origin!==location.origin||!e.data||e.data.t!=='dhb')return;
+let real='';
+try{real=new URL(e.data.u).searchParams.get('url')||''}catch(err){real=''}
+if(real&&real!==pCur){pCur=real;pSetNote(real);pAddH(real,e.data.d)}
+else if(e.data.d)pSetTitle(pCur,e.data.d);
+});
+proxyForm.addEventListener('submit',e=>{
+e.preventDefault();
+if(pSuggIdx>=0&&pSuggItems[pSuggIdx]){pGo(pSuggItems[pSuggIdx]);return}
+const v=proxyUrl.value.trim();
+if(!v)return;
+if(pNorm(v)){pLoad(v);proxyUrl.value='';pHideSugg();return}
+pSearch(v);
+proxyUrl.value='';
+pHideSugg();
+});
+proxyUrl.addEventListener('input',()=>{pSuggIdx=-1;pShowSugg(pSuggFor())});
+proxyUrl.addEventListener('focus',()=>{if(proxyUrl.value.trim())pShowSugg(pSuggFor())});
+proxyUrl.addEventListener('keydown',e=>{
+if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+if(!pSuggItems.length)return;
+e.preventDefault();
+pSuggIdx=(pSuggIdx+(e.key==='ArrowDown'?1:-1)+pSuggItems.length)%pSuggItems.length;
+[...pSugg.children].forEach((c,i)=>c.classList.toggle('sel',i===pSuggIdx));
+}
+if(e.key==='Escape')pHideSugg();
+});
+proxyUrl.addEventListener('blur',()=>setTimeout(pHideSugg,160));
+$('#pClear').addEventListener('click',()=>{store.set('proxyHist',[]);pRenderH();toast('Verlauf gelöscht')});
+$('#proxyHome').addEventListener('click',pHome);
+$('#proxyReload').addEventListener('click',()=>{if(pCur){proxyStatus.textContent='Neu laden...';pIdx=0;pTry()}});
+$('#proxyOpen').addEventListener('click',()=>{if(pCur)window.open(PBACK[0](pCur),'_blank')});
+$('#proxyFull').addEventListener('click',()=>{
 if(document.fullscreenElement){document.exitFullscreen();return}
 if(proxyFrame.requestFullscreen)proxyFrame.requestFullscreen();
+else if(proxyFrame.webkitRequestFullscreen)proxyFrame.webkitRequestFullscreen();
 });
-proxyFrame.addEventListener('load',()=>{proxyFull.classList.toggle('show',proxyFrame.classList.contains('show'))});
-proxyFrame.addEventListener('load',()=>{if(proxyFrame.src&&!proxyFrame.classList.contains('show'))proxyFrame.classList.add('show')});
+document.addEventListener('fullscreenchange',()=>{
+$('#proxyFull').textContent=document.fullscreenElement?'⤡':'⛶';
+});
+pRenderH();
+pRenderC();
 idb.all().then(l=>{
 customBgs=l.map(o=>Object.assign(o,{url:URL.createObjectURL(o.blob)}));
 buildTiles();
