@@ -311,7 +311,7 @@ body.p-flip .tab-content,body.p-flip .tab-buttons{transition:transform 1s ease!i
 .pguardnote{font-size:11px;opacity:.6;margin:0 0 6px;text-align:left}
 @media (max-width:768px){#proxyFrame{height:62vh}.pchip b{max-width:120px}}
 </style>
-<script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="f05ddb02-e9b2-45de-b57b-02671c4a42a3" data-blockingmode="auto" type="text/javascript"></script>
+<script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="f05ddb02-e9b2-45de-b57b-02671c4a42a3" data-blockingmode="auto" data-widget-enabled="false" type="text/javascript"></script>
 </head>
 <body class="default-bg">
 <div class="orb o1"></div>
@@ -352,6 +352,7 @@ body.p-flip .tab-content,body.p-flip .tab-buttons{transition:transform 1s ease!i
 <div class="row" data-key="adblock"><span>🛡️ Werbung blocken</span><i class="sw"></i></div>
 <div class="row" data-key="tracker" id="trRow"><span>📊 Tracker blocken</span><i class="sw"></i></div>
 <div class="pguardnote">Schutz gilt nur für UnBlocked-Web. Seite lädt nach dem Umschalten neu.</div>
+<button class="rbtn ghost" type="button" onclick="window.Cookiebot.show()">Cookie-Einstellungen</button>
 <div class="row" data-key="chessAnim"><span>♟️ Züge animieren</span><i class="sw"></i></div>
 <button class="rbtn ghost" id="clearHist">Suchverlauf löschen</button>
 <button class="rbtn ghost" id="resetSettings">Zurücksetzen</button>
@@ -4510,5 +4511,6 @@ renderSettings();
 applyBackground();
 loadTodos();
 </script>
+
 </body>
 </html>
