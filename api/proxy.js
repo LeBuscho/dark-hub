@@ -43,8 +43,9 @@ module.exports = async (req, res) => {
     } else {
       html = baseTag + html;
     }
-    const inject = '<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(a){e.preventDefault();var h=a.getAttribute("href");if(h&&h.indexOf("#")!==0){try{var n=new URL(h,document.baseURI);location.href="?url="+encodeURIComponent(n.href)}catch(err){}}}},true);</script>';
+    const inject = '<script>(function(){var pb=location.origin+"/api/proxy?url=";document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;e.preventDefault();e.stopPropagation();var h=a.getAttribute("href");if(!h||h.indexOf("#")===0)return;try{var n=new URL(h,document.baseURI);if(n.protocol!=="http:"&&n.protocol!=="https:")return;location.href=pb+encodeURIComponent(n.href)}catch(err){}}),true);document.addEventListener("submit",function(e){var f=e.target;if(!f||!f.tagName||f.tagName!=="FORM")return;var m=(f.method||"get").toLowerCase();if(m!=="get")return;e.preventDefault();try{var n=new URL(f.action||document.baseURI,document.baseURI);new FormData(f).forEach(function(v,k){n.searchParams.set(k,v)});location.href=pb+encodeURIComponent(n.href)}catch(err){}},true)})()</'+'script>';
     html = html.replace(/<\/body>/i, inject + '</body>');
+    if (!/<\/body>/i.test(html)) html += inject;
     res.status(200).setHeader('Content-Type', 'text/html; charset=utf-8');
     res.setHeader('Cache-Control', 'no-store');
     res.send(html);
